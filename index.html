@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f4">
+  <title>午餐骰子 · 中午吃什么？</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <span class="brand"><span class="brand-die" aria-hidden="true">⚄</span> 午餐骰子</span>
+      <span class="ink-samples" aria-hidden="true"><i></i><i></i><i></i></span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-type">
+        <h1 id="page-title"><img src="./assets/paint/title.png" alt="中午吃什么？" width="226" height="48"></h1>
+        <p>把想吃的写进菜单，剩下的交给骰子。</p>
+      </div>
+      <img class="bowl" src="./assets/paint/bowl.png" alt="" width="64" height="54">
+    </section>
+    <section class="game-card" aria-labelledby="result-title">
+      <div class="board-caption">
+        <span>候选 <b id="candidate-count">8</b> 道</span>
+        <span id="round-count">还没开掷</span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="dice-wrap" id="dice-wrap" aria-hidden="true">
+          <div class="mascot-frame">
+            <img id="dice-face" src="./assets/paint/sticker-700-first.png" width="700" height="812" alt="">
+            <img class="rolling-sticker" src="./assets/paint/sticker-700.webp" width="700" height="812" alt="">
+          </div>
+        </div>
+        <div class="announcement" role="status" aria-atomic="true">
+          <p class="stage-kicker" id="stage-kicker">今天的午餐</p>
+          <h2 id="result-title">等骰子发话…</h2>
+        </div>
+      </div>
+      <button class="roll-button" id="roll-button" type="button" disabled><span id="roll-label">掷骰子，开饭！</span></button>
+      <p class="hint" id="stage-hint">有两道以上时，连掷会避开上一道。</p>
+    </section>
+    <section class="menu-section" aria-labelledby="menu-title">
+      <header class="section-heading">
+        <h2 id="menu-title">候选菜单</h2>
+        <button id="reset-button" type="button" class="reset-button">恢复默认</button>
+      </header>
+      <ul class="menu-list" id="menu-list" aria-label="午餐候选项"></ul>
+      <form class="add-form" id="add-form">
+        <label class="sr-only" for="new-option">添加午餐选项</label>
+        <input id="new-option" type="text" maxlength="18" placeholder="写下你想吃的…" autocomplete="off">
+        <button type="submit">＋ 添加</button>
+      </form>
+      <p class="note" id="menu-note" role="status">菜单只在本次打开期间保留。</p>
+    </section>
+    <section class="history-section" aria-labelledby="history-title">
+      <header class="section-heading">
+        <h2 id="history-title">刚刚抽到</h2>
+        <span id="history-badge">0 次</span>
+      </header>
+      <ol class="history-list" id="history-list"></ol>
+      <p class="empty-history" id="empty-history">还没掷过骰子。</p>
+    </section>
+  </main>
+</body>
+</html>
