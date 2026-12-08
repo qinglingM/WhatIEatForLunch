@@ -1,0 +1,37 @@
+{
+  "title": "Third-party GIF credits",
+  "source": "https://naiwa.meme/stickers/gif/",
+  "assets_are_modified": false,
+  "items": [
+    {
+      "files": ["s064.gif", "s053.gif", "s046.gif", "s032.gif"],
+      "names": ["惊鸿一瞥动图", "认真倾听动图", "躺平动图", "捧腹大笑动图"],
+      "author": "liaosongjie (Codex-Voice-Input)",
+      "license": "MIT",
+      "license_url": "https://opensource.org/license/mit/",
+      "source_pages": ["https://naiwa.meme/sticker/s064/", "https://naiwa.meme/sticker/s053/", "https://naiwa.meme/sticker/s046/", "https://naiwa.meme/sticker/s032/"]
+    },
+    {
+      "files": ["s062.gif", "s061.gif", "s051.gif", "s034.gif"],
+      "names": ["向右爬行", "向左爬行", "像素风托腮思考", "悬空大笑"],
+      "author": "sandytruant (codex-pet-naiwa)",
+      "license": "MIT",
+      "license_url": "https://opensource.org/license/mit/",
+      "source_pages": ["https://naiwa.meme/sticker/s062/", "https://naiwa.meme/sticker/s061/", "https://naiwa.meme/sticker/s051/", "https://naiwa.meme/sticker/s034/"]
+    },
+    {
+      "files": ["s060.gif", "s052.gif", "s043.gif", "s033.gif"],
+      "names": ["刚睡醒伸手", "左右张望", "鼓腮得意", "像素风捧腹大笑"],
+      "author": "Maple498 (nai-wa-codex-pet)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_pages": ["https://naiwa.meme/sticker/s060/", "https://naiwa.meme/sticker/s052/", "https://naiwa.meme/sticker/s043/", "https://naiwa.meme/sticker/s033/"],
+      "attribution": "Credit the author, link the license, and note that the files are included without modification."
+    }
+  ],
+  "mit_license_notice": {
+    "copyright_holders": ["liaosongjie (Codex-Voice-Input)", "sandytruant (codex-pet-naiwa)"],
+    "text": "MIT License. Permission is hereby granted, free of charge, to any person obtaining a copy of these files and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT."
+  },
+  "scope_note": "These licenses cover the listed creators' contributions only. The source site states that they do not grant rights to the underlying 奶龙 character."
+}

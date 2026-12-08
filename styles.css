@@ -105,7 +105,15 @@ h1 img { display: block; width: 100%; max-width: 342px; height: auto; }
 .history-food { font-size: 14px; overflow-wrap: break-word; min-width: 0; }
 .history-time { margin-left: auto; padding-left: 10px; }
 .empty-history { margin: 9px 0; }
+.asset-credits { margin: 20px 5px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.asset-credits summary { color: var(--green); cursor: pointer; }
+.asset-credits ul { padding-left: 18px; }
+.asset-credits li { margin: 4px 0; overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+/* The first GIF frame is shown at rest; rolling uses the selected pack GIF. */
+.is-rolling .mascot-frame {
+  animation: mascot-shake 100ms steps(2, end) infinite;
+}
 .mascot-frame .rolling-sticker {
   display: none;
   position: absolute;
@@ -115,24 +123,13 @@ h1 img { display: block; width: 100%; max-width: 342px; height: auto; }
   margin: 0;
   object-fit: contain;
 }
-/* Return both layers to the resting pose before the result is revealed. */
-.is-rolling #dice-face {
-  animation: sticker-rest 1180ms ease-in-out both;
-}
-.is-rolling .rolling-sticker {
-  display: block;
-  transform-origin: 50% 84%;
-  animation: sticker-motion 1180ms ease-in-out both;
-}
-@keyframes sticker-rest {
-  0%, 100% { opacity: 1; }
-  14%, 78% { opacity: 0; }
-}
-@keyframes sticker-motion {
-  0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
-  14% { opacity: 1; transform: translateY(-2px) scale(1.015); }
-  48% { opacity: 1; transform: translateY(-5px) scale(1.025); }
-  78% { opacity: 1; transform: translateY(-1px) scale(1.005); }
+.is-rolling .mascot-frame #dice-face { opacity: 0; }
+.has-rolled .mascot-frame #dice-face { opacity: 1; }
+.is-rolling .mascot-frame .rolling-sticker { display: block; }
+@keyframes mascot-shake {
+  0% { transform: translate(-2px, 0) rotate(-2deg) scale(1.02); }
+  50% { transform: translate(2px, -1px) rotate(2deg) scale(1.02); }
+  100% { transform: translate(-1px, 1px) rotate(-1deg) scale(1.02); }
 }
 @media (max-width: 375px) {
   .page { padding-left: 12px; padding-right: 12px; }
@@ -141,6 +138,5 @@ h1 img { display: block; width: 100%; max-width: 342px; height: auto; }
   .game-card { padding-left: 21px; padding-right: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-rolling #dice-face { animation: none; }
-  .is-rolling .rolling-sticker { display: none; }
+  .is-rolling .mascot-frame { animation: none; }
 }

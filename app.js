@@ -2,6 +2,21 @@
   'use strict';
 
   var DEFAULT_MENU = ['鸡腿饭', '牛肉面', '麻辣烫', '寿司', '盖浇饭', '馄饨', '沙拉', '汉堡'];
+  var ROLL_GIFS = [
+    './assets/paint/naiwa-stickers/s064.gif',
+    './assets/paint/naiwa-stickers/s062.gif',
+    './assets/paint/naiwa-stickers/s061.gif',
+    './assets/paint/naiwa-stickers/s060.gif',
+    './assets/paint/naiwa-stickers/s053.gif',
+    './assets/paint/naiwa-stickers/s052.gif',
+    './assets/paint/naiwa-stickers/s051.gif',
+    './assets/paint/naiwa-stickers/s046.gif',
+    './assets/paint/naiwa-stickers/s043.gif',
+    './assets/paint/naiwa-stickers/s034.gif',
+    './assets/paint/naiwa-stickers/s033.gif',
+    './assets/paint/naiwa-stickers/s032.gif'
+  ];
+  var rollSequence = 0;
   var menu = DEFAULT_MENU.slice();
   var history = [];
   var busy = false;
@@ -19,6 +34,8 @@
   var candidateCount = document.getElementById('candidate-count');
   var roundCount = document.getElementById('round-count');
   var diceWrap = document.getElementById('dice-wrap');
+  var diceFace = document.getElementById('dice-face');
+  var rollingSticker = document.querySelector('.rolling-sticker');
   var historyList = document.getElementById('history-list');
   var emptyHistory = document.getElementById('empty-history');
   var historyBadge = document.getElementById('history-badge');
@@ -87,12 +104,31 @@
     return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   }
 
+  function captureRollingFrame() {
+    if (!rollingSticker.complete || !rollingSticker.naturalWidth || !rollingSticker.naturalHeight) return '';
+    try {
+      var canvas = document.createElement('canvas');
+      canvas.width = rollingSticker.naturalWidth;
+      canvas.height = rollingSticker.naturalHeight;
+      var context = canvas.getContext('2d');
+      if (!context) return '';
+      context.drawImage(rollingSticker, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/png');
+    } catch (error) {
+      return '';
+    }
+  }
+
   function roll() {
     if (busy || !menu.length) return;
     busy = true;
     drawMenu();
     var eligible = menu.filter(function (food) { return menu.length < 2 || food !== lastPick; });
     var target = eligible[randomIndex(eligible.length)];
+    diceWrap.classList.remove('has-rolled');
+    diceFace.src = './assets/paint/nailong-profile-cutout.png';
+    rollSequence += 1;
+    rollingSticker.src = ROLL_GIFS[randomIndex(ROLL_GIFS.length)] + '?roll=' + rollSequence;
     var started = Date.now();
     var duration = 1180;
     var delay = 55;
@@ -117,7 +153,10 @@
     }
 
     function finish() {
+      var resultFrame = captureRollingFrame();
+      if (resultFrame) diceFace.src = resultFrame;
       diceWrap.classList.remove('is-rolling');
+      diceWrap.classList.add('has-rolled');
       stage.classList.add('is-result');
       lastPick = target;
       resultTitle.textContent = target;
